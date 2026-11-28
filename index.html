@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Name | Personal Website</title>
+
+    <meta name="description"
+          content="Welcome to my personal website. Learn more about me, my education, skills, projects and dreams.">
+
+    <meta name="author" content="Your Name">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           1. BASIC SETTINGS
+        ========================= */
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #06b6d4;
+
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+
+            --shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+        }
+
+        body.dark {
+            --bg: #0b1120;
+            --card: #111c31;
+            --text: #f1f5f9;
+            --muted: #a1b0c7;
+            --border: #26334b;
+
+            --shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+        }
+
+        .highlight {
+            color: var(--primary);
+        }
+
+        /* =========================
+           2. NAVIGATION
+        ========================= */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            color: var(--muted);
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-btn,
+        .menu-btn {
+            border: none;
+            background: var(--bg);
+            color: var(--text);
+            padding: 10px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* =========================
+           3. HERO SECTION
+        ========================= */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 10% 20%,
+                rgba(99, 102, 241, 0.12), transparent 30%),
+                radial-gradient(circle at 90% 80%,
+                rgba(6, 182, 212, 0.10), transparent 30%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text .welcome {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h3 {
+            font-size: 1.4rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: var(--secondary);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--muted);
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-frame {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            padding: 10px;
+            background: linear-gradient(
+                135deg,
+                var(--primary),
+                var(--accent)
+            );
+            box-shadow: var(--shadow);
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 6px solid var(--card);
+        }
+
+        /* =========================
+           4. ABOUT SECTION
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .info-box h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .info-box p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            overflow-wrap: anywhere;
+        }
+
+        /* =========================
+           5. EDUCATION
+        ========================= */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .timeline-item .date {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           6. SKILLS
+        ========================= */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* =========================
+           7. GOALS
+        ========================= */
+
+        .goals {
+            background: var(--card);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .goal-card {
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .goal-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .goal-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .goal-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* =========================
+           8. PROJECTS
+        ========================= */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+        }
+
+        .project-image {
+            height: 180px;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-image i {
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* =========================
+           9. HOBBIES
+        ========================= */
+
+        .hobbies-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hobby {
+            padding: 15px 25px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            color: var(--muted);
+        }
+
+        .hobby i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        /* =========================
+           10. CONTACT
+        ========================= */
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* =========================
+           11. FOOTER
+        ========================= */
+
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: #ef4444;
+        }
+
+        /* =========================
+           12. RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+                padding: 60px 0;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .profile-frame {
+                width: 250px;
+                height: 250px;
+            }
+
+            .hero-buttons,
+            .social-links {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid,
+            .goals-grid,
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: var(--card);
+                border-bottom: 1px solid var(--border);
+                display: none;
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 65px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .skills-grid,
+            .goals-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-info {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 25px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                YOURNAME.
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+
+                <button class="theme-btn"
+                        id="themeBtn"
+                        aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+
+                <button class="menu-btn"
+                        id="menuBtn"
+                        aria-label="Open navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================= -->
+
+    <section class="hero" id="home">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <p class="welcome">
+                    <i class="fas fa-hand-wave"></i>
+                    Hello, Welcome to my website!
+                </p>
+
+                <h1>
+                    I'm <span class="highlight">YOUR NAME</span>
+                </h1>
+
+                <h3>
+                    Student | Learner | Future Professional
+                </h3>
+
+                <p>
+                    Welcome to my personal website.
+                    I am a student who loves learning new things,
+                    exploring technology and working towards
+                    my dreams. This website is a place where
+                    you can learn more about me.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#about" class="btn btn-primary">
+                        About Me
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+
+                </div>
+
+                <div class="social-links">
+
+                    <a href="https://facebook.com/YOUR_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+
+                    <a href="https://instagram.com/YOUR_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+
+                    <a href="https://github.com/YOUR_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+
+                    <a href="https://linkedin.com/in/YOUR_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <div class="profile-frame">
+
+                    <img
+                        src="https://placehold.co/600x600/png?text=Your+Photo"
+                        alt="My profile photo">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT ME
+    ========================= -->
+
+    <section class="section" id="about">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>About <span class="highlight">Me</span></h2>
+                <p>Get to know me better</p>
+            </div>
+
+            <div class="about-grid">
+
+                <div class="about-text">
+
+                    <h2>
+                        A little bit about myself
+                    </h2>
+
+                    <br>
+
+                    <p>
+                        Hello! My name is YOUR NAME.
+                        I am from YOUR CITY, Bangladesh.
+                        I am currently studying at
+                        YOUR SCHOOL / COLLEGE.
+                    </p>
+
+                    <p>
+                        I enjoy reading books, learning
+                        computer skills, studying languages
+                        and discovering new things.
+                    </p>
+
+                    <p>
+                        I believe that success comes from
+                        consistency, patience and hard work.
+                        My goal is to become a skilled,
+                        knowledgeable and responsible person.
+                    </p>
+
+                </div>
+
+                <div class="about-info">
+
+                    <div class="info-box">
+                        <h4>Name</h4>
+                        <p>Your Full Name</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Profession</h4>
+                        <p>Student</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Country</h4>
+                        <p>Bangladesh</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Languages</h4>
+                        <p>Bangla, English, German</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Interests</h4>
+                        <p>Technology, Books, Languages</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Current Goal</h4>
+                        <p>Education & Personal Growth</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================= -->
+
+    <section class="section" id="education">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>My <span class="highlight">Education</span></h2>
+                <p>My academic journey</p>
+            </div>
+
+            <div class="timeline">
+
+                <div class="timeline-item">
+
+                    <p class="date">
+                        20XX - 20XX
+                    </p>
+
+                    <h3>Secondary School Certificate (SSC)</h3>
+
+                    <p>
+                        Institution: YOUR SCHOOL NAME
+                    </p>
+
+                    <p>
+                        Group: YOUR GROUP
+                    </p>
+
+                    <p>
+                        Result: YOUR RESULT
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <p class="date">
+                        20XX - 20XX
+                    </p>
+
+                    <h3>Higher Secondary Certificate (HSC)</h3>
+
+                    <p>
+                        Institution: YOUR COLLEGE NAME
+                    </p>
+
+                    <p>
+                        Group: YOUR GROUP
+                    </p>
+
+                    <p>
+                        Status: Currently Studying
+                    </p>
+
+                </div>
+
+                <div class="timeline-item">
+
+                    <p class="date">
+                        Future
+                    </p>
+
+                    <h3>Higher Education</h3>
+
+                    <p>
+                        I want to continue my higher education
+                        and explore opportunities to study abroad.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================= -->
+
+    <section class="section" id="skills">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>My <span class="highlight">Skills</span></h2>
+                <p>Things I have learned and practiced</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+
+                    <i class="fas fa-computer"></i>
+
+                    <h3>Computer Skills</h3>
+
+                    <p>
+                        Microsoft Office, typing,
+                        internet browsing and basic computer tasks.
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <i class="fas fa-code"></i>
+
+                    <h3>Web Development</h3>
+
+                    <p>
+                        HTML, CSS and basic JavaScript.
+                        Learning to create websites.
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <i class="fas fa-language"></i>
+
+                    <h3>Language Learning</h3>
+
+                    <p>
+                        Learning English and German
+                        for communication and education.
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <i class="fas fa-book-open"></i>
+
+                    <h3>Learning</h3>
+
+                    <p>
+                        Reading books, studying
+                        and developing new knowledge.
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <i class="fas fa-palette"></i>
+
+                    <h3>Design</h3>
+
+                    <p>
+                        Basic graphic design,
+                        presentations and creative work.
+                    </p>
+
+                </div>
+
+                <div class="skill-card">
+
+                    <i class="fas fa-users"></i>
+
+                    <h3>Communication</h3>
+
+                    <p>
+                        Teamwork, communication
+                        and sharing knowledge.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         MY GOALS
+    ========================= -->
+
+    <section class="section goals" id="goals">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>My <span class="highlight">Goals</span></h2>
+                <p>My dreams and future plans</p>
+            </div>
+
+            <div class="goals-grid">
+
+                <div class="goal-card">
+
+                    <i class="fas fa-graduation-cap"></i>
+
+                    <h3>Education</h3>
+
+                    <p>
+                        Complete my education successfully
+                        and achieve excellent results.
+                    </p>
+
+                </div>
+
+                <div class="goal-card">
+
+                    <i class="fas fa-globe-europe"></i>
+
+                    <h3>Study Abroad</h3>
+
+                    <p>
+                        Explore international education
+                        opportunities and learn about new cultures.
+                    </p>
+
+                </div>
+
+                <div class="goal-card">
+
+                    <i class="fas fa-laptop-code"></i>
+
+                    <h3>Technology</h3>
+
+                    <p>
+                        Improve my computer skills
+                        and become proficient in technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================= -->
+
+    <section class="section" id="projects">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>My <span class="highlight">Projects</span></h2>
+                <p>Some of my work and creative ideas</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        <i class="fas fa-globe"></i>
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>Personal Website</h3>
+
+                        <p>
+                            A personal website created
+                            using HTML, CSS and JavaScript.
+                        </p>
+
+                        <a href="#" class="project-link">
+                            View Project
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        <i class="fas fa-file-powerpoint"></i>
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>German Learning Slides</h3>
+
+                        <p>
+                            Educational slides for learning
+                            German vocabulary and grammar.
+                        </p>
+
+                        <a href="#" class="project-link">
+                            View Project
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="project-card">
+
+                    <div class="project-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+
+                    <div class="project-info">
+
+                        <h3>My New Project</h3>
+
+                        <p>
+                            Add information about
+                            your future project here.
+                        </p>
+
+                        <a href="#" class="project-link">
+                            View Project
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         HOBBIES
+    ========================= -->
+
+    <section class="section" id="hobbies">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>My <span class="highlight">Hobbies</span></h2>
+                <p>Things I love to do</p>
+            </div>
+
+            <div class="hobbies-grid">
+
+                <div class="hobby">
+                    <i class="fas fa-book"></i>
+                    Reading Books
+                </div>
+
+                <div class="hobby">
+                    <i class="fas fa-computer"></i>
+                    Learning Computers
+                </div>
+
+                <div class="hobby">
+                    <i class="fas fa-language"></i>
+                    Learning Languages
+                </div>
+
+                <div class="hobby">
+                    <i class="fas fa-film"></i>
+                    Watching Movies
+                </div>
+
+                <div class="hobby">
+                    <i class="fas fa-pen"></i>
+                    Writing
+                </div>
+
+                <div class="hobby">
+                    <i class="fas fa-plane"></i>
+                    Exploring the World
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section class="section" id="contact">
+
+        <div class="container">
+
+            <div class="section-title">
+                <h2>Contact <span class="highlight">Me</span></h2>
+                <p>Let's connect and share ideas</p>
+            </div>
+
+            <div class="contact-box">
+
+                <h2>Have something to say?</h2>
+
+                <br>
+
+                <p>
+                    If you want to connect with me,
+                    discuss learning or share ideas,
+                    feel free to contact me through
+                    my public social media profiles.
+                </p>
+
+                <div class="contact-links">
+
+                    <a href="mailto:YOUR_EMAIL@example.com"
+                       class="btn btn-primary">
+
+                        <i class="fas fa-envelope"></i>
+                        Email Me
+
+                    </a>
+
+                    <a href="https://facebook.com/YOUR_USERNAME"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline">
+
+                        <i class="fab fa-facebook"></i>
+                        Facebook
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+                © <span id="year"></span>
+                YOUR NAME. All rights reserved.
+            </p>
+
+            <p>
+                Made with <span class="heart">♥</span>
+                and passion.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        // Mobile Navigation
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+
+            navLinks.classList.toggle("active");
+
+            const icon = menuBtn.querySelector("i");
+
+            if (navLinks.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+            } else {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
+
+        });
+
+
+        // Close menu after clicking a link
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("active");
+
+                const icon = menuBtn.querySelector("i");
+
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+
+            });
+
+        });
+
+
+        // Dark / Light Mode
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function () {
+
+            document.body.classList.toggle("dark");
+
+            const icon = themeBtn.querySelector("i");
+
+            if (document.body.classList.contains("dark")) {
+
+                icon.classList.remove("fa-moon");
+                icon.classList.add("fa-sun");
+
+            } else {
+
+                icon.classList.remove("fa-sun");
+                icon.classList.add("fa-moon");
+
+            }
+
+        });
+
+
+        // Automatically Update Year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+
+</body>
+</html>
