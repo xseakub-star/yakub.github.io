@@ -30,6 +30,36 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
+         <style> 
+/* Snowfall Animation */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    user-select: none;
+    z-index: 9999;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .snowflake {
+        display: none;
+    }
+}
+ </style> 
         /* =========================
            1. BASIC SETTINGS
         ========================= */
@@ -1367,6 +1397,40 @@
 
     <script>
 
+// Continuous Snowfall Animation
+
+const snowSymbols = ["❄", "❅", "❆"];
+
+function createSnowflake() {
+    const snow = document.createElement("div");
+
+    snow.className = "snowflake";
+
+    snow.innerHTML =
+        snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+
+    snow.style.left = Math.random() * 100 + "vw";
+
+    snow.style.opacity = 0.4 + Math.random() * 0.6;
+
+    snow.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    const duration = 5 + Math.random() * 8;
+
+    snow.style.animationDuration = duration + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, duration * 1000);
+}
+
+// Create new snowflakes continuously
+
+setInterval(createSnowflake, 180);
+</script>
         // Mobile Navigation
 
         const menuBtn = document.getElementById("menuBtn");
